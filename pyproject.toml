@@ -9,7 +9,7 @@ description = "HamStation Hub: plataforma livre de monitoramento e hotspot digit
 readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES"]
-authors = [{ name = "Colaboradores do HamStation Hub" }]
+authors = [{ name = "Weber Garcia" }]
 requires-python = ">=3.11"
 classifiers = [
     "Programming Language :: Python :: 3",

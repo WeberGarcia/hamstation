@@ -145,6 +145,6 @@ O TX do hotspot começa **bloqueado**. Com o administrador criado na primeira co
 
 Distribuído sob a licença GNU General Public License v3.0 ou posterior (GPL-3.0-or-later). Veja o arquivo [LICENSE](LICENSE). Créditos em [NOTICE](NOTICE) e componentes de terceiros em [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
 
-## Autoria
+## Autor
 
-Colaboradores do HamStation Hub.
+Weber Garcia.
