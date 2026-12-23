@@ -1,0 +1,28 @@
+Antarctica:               13:  74:  SA:  -90.00:     0.00:     0.0:  CE9:
+    3Y[73],AX0(39)[69],=VER20261210;
+Brazil:                   11:  15:  SA:  -10.00:    53.00:     3.0:  PY:
+    PP,PQ,PR,PS,PT,PU,PV,PW,PX,PY,ZV,ZW,ZX,ZY,ZZ,
+    PP6(13),PY6(13),=PY1ABC/MM;
+Fernando de Noronha:      11:  13:  SA:   -3.85:    32.43:     2.0:  PY0F:
+    PP0F,PP0ZF,PY0F,PY0FB,=PY0ZFO;
+Argentina:                13:  14:  SA:  -34.80:    65.92:     3.0:  LU:
+    AY,AZ,L1,L2,L3,L4,L5,L6,L7,L8,L9,LO,LP,LQ,LR,LS,LT,LU,LV,LW;
+United States:            05:  08:  NA:   37.53:    91.67:     5.0:  K:
+    AA,AB,AC,AD,AE,AF,AG,AI,AJ,AK,K,N,W,
+    K6(03)[06],W6(03)[06],K7(03)[06],W7(03)[06];
+Hawaii:                   31:  61:  OC:   21.12:   157.48:    10.0:  KH6:
+    AH6,AH7,KH6,KH7,NH6,NH7,WH6,WH7;
+Alaska:                   01:  01:  NA:   61.40:   148.87:     8.0:  KL:
+    AL,KL,NL,WL;
+Fed. Rep. of Germany:     14:  28:  EU:   51.00:   -10.00:    -1.0:  DL:
+    DA,DB,DC,DD,DE,DF,DG,DH,DI,DJ,DK,DL,DM,DN,DO,DP,DQ,DR;
+Italy:                    15:  28:  EU:   42.82:   -12.58:    -1.0:  I:
+    I,IA,IB,IC,ID,IE,IF,II,IJ,IK,IL,IN,IO,IP,IQ,IR,IS,IT,IU,IV,IW,IX,IY,IZ;
+Sicily:                   15:  28:  EU:   37.50:   -14.00:    -1.0:  *IT9:
+    IB9,ID9,IE9,IF9,II9,IO9,IQ9,IR9,IT9,IU9,IW9;
+Japan:                    25:  45:  AS:   36.40:  -138.38:    -9.0:  JA:
+    7J,7K,7L,7M,7N,8J,8K,8L,8M,8N,JA,JE,JF,JG,JH,JI,JJ,JK,JL,JM,JN,JO,JP,JQ,JR,JS;
+South Africa:             38:  57:  AF:  -29.07:   -22.63:    -2.0:  ZS:
+    H5,S8,V9,ZR,ZS,ZT,ZU;
+Finland:                  15:  18:  EU:   63.78:   -27.08:    -2.0:  OH:
+    OF,OG,OH,OI,OJ;

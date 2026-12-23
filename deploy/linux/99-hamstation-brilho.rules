@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# HamStation Hub: permite que usuários do grupo "video" mudem o brilho da tela
+# (luz de fundo da tela DSI do Raspberry Pi), sem rodar o serviço como root.
+#
+# Instalação (uma vez):
+#   sudo cp deploy/linux/99-hamstation-brilho.rules /etc/udev/rules.d/
+#   sudo usermod -aG video "$USER"
+#   sudo reboot
+SUBSYSTEM=="backlight", ACTION=="add", RUN+="/bin/chgrp video /sys%p/brightness", RUN+="/bin/chmod g+w /sys%p/brightness"

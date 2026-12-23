@@ -1,0 +1,25 @@
+I: 2026-12-21 14:59:50.120 MMDVMHost-20230530 is starting
+I: 2026-12-21 14:59:50.121 Built 10:01:05 Jun  1 2023 (GitID #1234567)
+I: 2026-12-21 14:59:51.402 MMDVM protocol version: 1, description: MMDVM_HS_Dual_Hat-v1.6.1 20230425 14.7456MHz dual ADF7021 FW by CA6JAU GitID #abcdef0
+M: 2026-12-21 15:00:01.234 DMR Slot 2, received network voice header from Q1ABC to TG 724
+M: 2026-12-21 15:00:01.900 DMR Slot 2, received network late entry from Q1ABC to TG 724
+M: 2026-12-21 15:00:02.010 DMR Slot 1, received RF voice header from Q2DEF to TG 91
+M: 2026-12-21 15:00:09.567 DMR Slot 2, received network end of voice transmission from Q1ABC to TG 724, 8.3 seconds, 2% packet loss, BER: 0.0%
+M: 2026-12-21 15:00:14.300 DMR Slot 1, received RF end of voice transmission from Q2DEF to TG 91, 12.3 seconds, BER: 0.4%, RSSI: -77/-71/-74 dBm
+M: 2026-12-21 15:01:00.000 DMR Slot 1, RF user 7240001 rejected for using TG 9990
+M: 2026-12-21 15:02:00.000 DMR Slot 2, received network voice header from Q3GHI to 7240002
+M: 2026-12-21 15:02:04.500 DMR Slot 2, network watchdog has expired, 4.5 seconds, 7% packet loss, BER: 0.0%
+M: 2026-12-21 15:03:00.000 YSF, received RF header from Q5JKL      to DG-ID 0
+M: 2026-12-21 15:03:05.000 YSF, received RF end of transmission from Q5JKL      to DG-ID 0, 5.0 seconds, BER: 3.4%
+M: 2026-12-21 15:04:00.000 YSF, received network data from Q7MNO      to DG-ID 0 at YSF724    
+M: 2026-12-21 15:04:06.000 YSF, received network end of transmission from Q7MNO      to DG-ID 0 at YSF724    , 6.0 seconds, 0% packet loss
+M: 2026-12-21 15:05:00.000 P25, received network transmission from Q8PQR to TG 10200
+M: 2026-12-21 15:05:03.000 P25, network end of transmission from Q8PQR to TG 10200, 3.0 seconds, 1% packet loss
+M: 2026-12-21 15:06:00.000 NXDN, received RF header from Q4STU to TG 65000
+M: 2026-12-21 15:06:04.000 NXDN, received RF end of transmission from Q4STU to TG 65000, 4.0 seconds, BER: 1.2%, RSSI: -90/-80/-85 dBm
+M: 2026-12-21 15:07:00.000 D-Star, received network header from Q9VWX  /ID51 to CQCQCQ   via REF001 C
+M: 2026-12-21 15:07:03.000 D-Star, received network end of transmission from Q9VWX  /ID51 to CQCQCQ  , 3.0 seconds, 0% packet loss
+M: 2026-12-21 15:08:00.000 DMR Slot 1, received RF voice header from Q2DEF to TG 91
+M: 2026-12-21 15:11:00.000 DMR Slot 1, RF user has timed out
+M: 2026-12-21 15:12:00.000 DMR Slot 2, received RF data header from Q2DEF to TG 724, 3 blocks
+D: 2026-12-21 15:12:00.100 DMR Slot 2, Embedded LC: 00 00 00

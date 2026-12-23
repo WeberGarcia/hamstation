@@ -1,0 +1,5 @@
+# HamStation Hub: o usuário do serviço pode parar e iniciar SÓ o hotspot MMDVM.
+# Instalação (como root):  install -m 0440 99-hamstation-hotspot.sudoers /etc/sudoers.d/
+# e troque "hamstation" pelo usuário que roda o HamStation Hub. Confira com: visudo -c
+# Seção 16 do Prompt Mestre: parada rápida do MMDVMHost; nada além disso.
+hamstation ALL=(root) NOPASSWD: /usr/bin/systemctl stop mmdvmhost.service, /usr/bin/systemctl stop mmdvmhost.timer, /usr/bin/systemctl start mmdvmhost.service

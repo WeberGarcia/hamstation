@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# HamStation Hub: serviço do painel no Raspberry Pi (Fase 7a, R1; ADR 0010).
+# Instalado por deploy/linux/instalar.sh em /etc/systemd/system/.
+#
+# Os caminhos ficam fixos aqui; os ajustes do operador vão em
+# /etc/hamstation-hub/hamstation-hub.env (porta, rede, fontes de dados).
+
+[Unit]
+Description=HamStation Hub (painel da estação de radioamador)
+Documentation=https://github.com/WeberGarcia/hamstation
+Wants=network-online.target
+After=network-online.target time-sync.target
+
+[Service]
+Type=exec
+User=hamstation
+Group=hamstation
+SupplementaryGroups=video
+ExecStart=/opt/hamstation-hub/venv/bin/hamstation
+WorkingDirectory=/var/lib/hamstation-hub
+Environment=HAMSTATION_DATA_DIR=/var/lib/hamstation-hub
+Environment=HAMSTATION_LOG_DIR=/run/hamstation-hub
+Environment=HAMSTATION_FRONTEND_DIR=/opt/hamstation-hub/frontend
+# Não repita os três caminhos acima no arquivo de ajustes: lá eles teriam prioridade.
+EnvironmentFile=-/etc/hamstation-hub/hamstation-hub.env
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+
+# Dados (banco SQLite e cadastro) no microSD; logs na memória (tmpfs em /run),
+# para poupar o cartão. Os logs somem ao desligar; o journal também fica na
+# memória (journald.conf.d/hamstation-hub.conf).
+StateDirectory=hamstation-hub
+StateDirectoryMode=0750
+RuntimeDirectory=hamstation-hub
+RuntimeDirectoryMode=0750
+
+# Proteções do systemd. NoNewPrivileges e RestrictSUIDSGID ficam de fora de
+# propósito: a parada rápida do hotspot usa "sudo -n systemctl stop", liberado
+# só para o MMDVMHost em /etc/sudoers.d/99-hamstation-hotspot (seção 16).
+# ProtectKernelTunables também fica de fora: o brilho da tela é gravado em
+# /sys/class/backlight.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=-/run/sudo -/var/lib/sudo
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectClock=yes
+ProtectHostname=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

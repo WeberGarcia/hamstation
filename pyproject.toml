@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hamstation-station"
+dynamic = ["version"]
+description = "HamStation Hub: plataforma livre de monitoramento e hotspot digital para radioamadores."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES"]
+authors = [{ name = "Colaboradores do HamStation Hub" }]
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Communications :: Ham Radio",
+    "Natural Language :: Portuguese (Brazilian)",
+]
+# Dependências de execução, sempre fixadas por versão.
+dependencies = [
+    "fastapi==0.168.1",
+    "uvicorn==0.58.0",
+    # Suporte a WebSocket no Uvicorn (sem ele, /ws não funciona no servidor real).
+    "websockets==17.4",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "structlog==26.1.0",
+    "sqlalchemy==2.1.10",
+    "alembic==1.20.1",
+    "psutil==7.2.2",
+    # Cliente HTTP assíncrono para as fontes públicas (NOAA etc.); também usado pelo TestClient.
+    "httpx2==2.18.1",
+    # Propagação orbital SGP4 dos satélites (MIT; rodas prontas para o Pi e o Windows).
+    "sgp4==2.27",
+    # Base de fusos horários para o zoneinfo no Windows (o Linux já tem a do sistema).
+    "tzdata==2026.6; sys_platform == 'win32'",
+]
+
+[project.scripts]
+hamstation = "hamstation.main:run"
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.7",
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "hamstation.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.setuptools.package-data]
+hamstation = ["migrations/script.py.mako", "dados/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/backend"]
+addopts = "-ra --strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["backend", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]

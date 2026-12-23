@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<solar>
+	<solardata>
+		<source url="http://www.hamqsl.com/solar.html">N0NBH</source>
+		<updated> 17 Dec 2026 0300 GMT</updated>
+		<solarflux>89</solarflux>
+		<aindex> 7</aindex>
+		<kindex> 1</kindex>
+		<kindexnt>No Report</kindexnt>
+		<xray>B1.6</xray>
+		<sunspots>30</sunspots>
+		<heliumline> 98.4</heliumline>
+		<protonflux>14</protonflux>
+		<electonflux>2140</electonflux>
+		<aurora> 2</aurora>
+		<normalization>1.99</normalization>
+		<latdegree>66.5</latdegree>
+		<solarwind>371.1</solarwind>
+		<magneticfield> -3.0</magneticfield>
+		<calculatedconditions>
+			<band name="80m-40m" time="day">Fair</band>
+			<band name="30m-20m" time="day">Fair</band>
+			<band name="17m-15m" time="day">Good</band>
+			<band name="12m-10m" time="day">Poor</band>
+			<band name="80m-40m" time="night">Good</band>
+			<band name="30m-20m" time="night">Fair</band>
+			<band name="17m-15m" time="night">Poor</band>
+			<band name="12m-10m" time="night">Poor</band>
+		</calculatedconditions>
+		<calculatedvhfconditions>
+			<phenomenon name="vhf-aurora" location="northern_hemi">Band Closed</phenomenon>
+			<phenomenon name="E-Skip" location="europe">Band Closed</phenomenon>
+			<phenomenon name="E-Skip" location="north_america">Band Closed</phenomenon>
+			<phenomenon name="E-Skip" location="europe_6m">Band Closed</phenomenon>
+			<phenomenon name="E-Skip" location="europe_4m">Band Closed</phenomenon>
+		</calculatedvhfconditions>
+		<geomagfield>VR QUIET</geomagfield>
+		<signalnoise>S0-S1</signalnoise>
+		<fof2></fof2>
+		<muffactor></muffactor>
+		<muf>NoRpt</muf>
+	</solardata>
+</solar>

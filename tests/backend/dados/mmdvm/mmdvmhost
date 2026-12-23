@@ -1,0 +1,64 @@
+[General]
+Callsign=Q1ABC
+Id=7240001
+Timeout=180
+Duplex=1
+Display=OLED
+
+[Info]
+RXFrequency=434200000
+TXFrequency=439200000
+Power=1
+Latitude=-22.9
+Longitude=-43.2
+Location=Rio de Janeiro
+
+[CW Id]
+Enable=1
+Time=10
+
+[Log]
+DisplayLevel=0
+FileLevel=2
+FilePath=/var/log/pi-star
+FileRoot=MMDVM
+FileRotate=1
+
+[Modem]
+Port=/dev/ttyAMA0
+RXOffset=0
+TXOffset=0
+
+[D-Star]
+Enable=0
+
+[DMR]
+Enable=1
+ColorCode=1
+SelfOnly=0
+TXHang=4
+
+[System Fusion]
+Enable=1
+SelfOnly=0
+TXHang=4
+
+[P25]
+Enable=0
+
+[NXDN]
+Enable=0
+
+[DMR Network]
+Enable=1
+Address=127.0.0.1
+Port=62031
+Password=segredo-nao-pode-vazar
+Jitter=360
+
+[System Fusion Network]
+Enable=1
+
+[MQTT]
+Username=usuario-mqtt
+Password=outro-segredo

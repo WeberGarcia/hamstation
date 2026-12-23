@@ -1,0 +1,26 @@
+{
+  "versao": "2026-12-21-canais",
+  "descricao": "Canais em que o hotspot MMDVM pode transmitir, pela canalização da Anatel. Simplex é IVG (Internet Voice Gateway): RX e TX no mesmo canal. Duplex é estação repetidora: RX e TX no par de canais da tabela. As faixas de 2 m, 1,3 m e 70 cm valem para as classes A, B e C. O operador confere com a regulamentação vigente e confirma no painel antes de liberar o TX.",
+  "referencias": [
+    "Ato Anatel nº 926/2024, seção 9 e Tabela LII (repetidoras de fonia) e seção 10 e Tabela LIII (IVG)",
+    "Resolução Anatel nº 697/2018 (Regulamento do Serviço de Radioamador), faixas por classe",
+    "Ato Anatel nº 3448/2026, item 10.5 (requisitos operacionais da estação repetidora)"
+  ],
+  "classes": ["A", "B", "C"],
+  "simplex": [
+    {"faixa": "2 m", "f1_hz": 145015000, "bw_hz": 15000, "n": 13, "fonte": "Ato 926/2024, Tabela LIII"},
+    {"faixa": "1,3 m", "f1_hz": 223715000, "bw_hz": 15000, "n": 3, "fonte": "Ato 926/2024, Tabela LIII"},
+    {"faixa": "70 cm", "f1_hz": 433065000, "bw_hz": 15000, "n": 6, "fonte": "Ato 926/2024, Tabela LIII"}
+  ],
+  "duplex": [
+    {"faixa": "2 m", "f1_hz": 144610000, "ed_hz": 600000, "bw_hz": 20000, "n": 15, "fonte": "Ato 926/2024, Tabela LII"},
+    {"faixa": "2 m", "f1_hz": 146010000, "ed_hz": 600000, "bw_hz": 20000, "n": 19, "fonte": "Ato 926/2024, Tabela LII"},
+    {"faixa": "2 m", "f1_hz": 147000000, "ed_hz": 600000, "bw_hz": 30000, "n": 14, "fn_e_tx": true, "fonte": "Ato 926/2024, Tabela LII, Nota 18"},
+    {"faixa": "1,3 m", "f1_hz": 222260000, "ed_hz": 1600000, "bw_hz": 40000, "n": 29, "fonte": "Ato 926/2024, Tabela LII"},
+    {"faixa": "70 cm", "f1_hz": 434025000, "ed_hz": 5000000, "bw_hz": 25000, "n": 39, "fonte": "Ato 926/2024, Tabela LII"}
+  ],
+  "recusar": [
+    {"nome": "subfaixa exclusiva de satélites em 2 m", "inicio_hz": 145800000, "fim_hz": 146000000},
+    {"nome": "subfaixa exclusiva de satélites em 70 cm", "inicio_hz": 435000000, "fim_hz": 438000000}
+  ]
+}

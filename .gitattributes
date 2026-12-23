@@ -1,0 +1,6 @@
+*.ps1 text eol=crlf
+*.sh text eol=lf
+# Arquivos que vão para o Raspberry Pi: sempre LF, mesmo vindo de um checkout
+# ou de um "git archive" no Windows (o visudo e o systemd recusam CRLF).
+deploy/linux/** text eol=lf
+*.png binary

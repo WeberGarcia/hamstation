@@ -1,0 +1,173 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (Python ${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 3.11: versão mínima suportada (Raspberry Pi OS)
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: ubuntu-latest
+            python: "3.13"
+          # Windows: sistema de desenvolvimento do projeto
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Instalar dependências
+        run: python -m pip install -e ".[dev]"
+      - name: Lint (Ruff)
+        run: python -m ruff check .
+      - name: Formatação (Ruff)
+        run: python -m ruff format --check .
+      - name: Testes (Pytest)
+        run: python -m pytest
+
+  frontend:
+    name: Frontend (Svelte, Vitest e Playwright 1024×600)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Instalar o backend (servidor dos testes de ponta a ponta)
+        run: python -m pip install -e ..
+      - name: Instalar dependências do frontend
+        run: npm ci
+      - name: Verificação de tipos (svelte-check)
+        run: npm run check
+      - name: Testes de unidade (Vitest)
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Instalar o Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Testes de ponta a ponta (Playwright)
+        run: npx playwright test --reporter=line
+        env:
+          HAMSTATION_PYTHON: python
+
+  instaladores:
+    name: Scripts de instalação (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # Windows PowerShell 5.1, a mesma versão do PC de desenvolvimento.
+      - name: Preparar e testar (Windows PowerShell 5.1)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          powershell -ExecutionPolicy Bypass -File deploy\windows\hamstation.ps1 -Acao preparar
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          powershell -ExecutionPolicy Bypass -File deploy\windows\hamstation.ps1 -Acao testar
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preparar e testar (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          bash deploy/linux/hamstation.sh preparar
+          bash deploy/linux/hamstation.sh testar
+
+  instalacao-pi:
+    # Instalação de verdade (Fase 7a, R1): usuário de serviço, systemd, sudoers e
+    # logs na memória, num Ubuntu com systemd. No Raspberry Pi, o roteiro é
+    # docs/hardware/roteiro-testes-fase7a.md.
+    name: Instalação no Linux (systemd)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Compilar a interface
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Python do sistema com venv
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv
+      - name: MMDVMHost de mentira (para a parada rápida)
+        run: |
+          printf '[Unit]\nDescription=MMDVMHost de teste\n[Service]\nExecStart=/bin/sleep infinity\n' \
+            | sudo tee /etc/systemd/system/mmdvmhost.service >/dev/null
+          sudo systemctl daemon-reload
+          sudo systemctl start mmdvmhost.service
+      - name: Instalar
+        run: sudo bash deploy/linux/instalar.sh --sem-quiosque
+      - name: Conferir o serviço
+        run: |
+          set -x
+          systemctl is-enabled hamstation-hub.service
+          systemctl is-active hamstation-hub.service
+          curl -fsS http://127.0.0.1:8000/api/v1/health
+          curl -fsS http://127.0.0.1:8000/ | grep -q '<div id="app"'
+          test "$(systemctl show -p User --value hamstation-hub.service)" = hamstation
+          id hamstation | grep -q video
+          # Logs na memória, dados no disco.
+          sudo test -s /run/hamstation-hub/hamstation.log
+          findmnt -no FSTYPE -T /run/hamstation-hub | grep -q tmpfs
+          sudo test -f /var/lib/hamstation-hub/hamstation.db
+          test "$(sudo stat -c %U /var/lib/hamstation-hub)" = hamstation
+          test "$(sudo stat -c %a /etc/hamstation-hub/hamstation-hub.env)" = 640
+          sudo visudo -c
+      - name: Proxy local não ganha as permissões da tela da estação (S8)
+        run: |
+          codigo=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H 'X-Parada-Rapida: 1' -H 'X-Forwarded-For: 192.168.0.50' \
+            http://127.0.0.1:8000/api/v1/hotspot/parar)
+          test "$codigo" = 401
+          systemctl is-active mmdvmhost.service
+      - name: Parada rápida pela tela da estação (sudo dentro do serviço)
+        run: |
+          curl -fsS -X POST -H 'X-Parada-Rapida: 1' http://127.0.0.1:8000/api/v1/hotspot/parar
+          sleep 1
+          if systemctl is-active mmdvmhost.service; then echo "o MMDVMHost devia estar parado"; exit 1; fi
+      - name: Reinstalar mantém os dados
+        run: |
+          sudo bash deploy/linux/instalar.sh --sem-quiosque
+          curl -fsS http://127.0.0.1:8000/api/v1/health
+          sudo test -s /var/lib/hamstation-hub/hamstation.db
+      - name: Remover mantém dados e ajustes
+        run: |
+          sudo bash deploy/linux/instalar.sh --remover
+          if systemctl cat hamstation-hub.service >/dev/null 2>&1; then exit 1; fi
+          if test -e /opt/hamstation-hub; then exit 1; fi
+          if sudo test -e /etc/sudoers.d/99-hamstation-hotspot; then exit 1; fi
+          sudo test -f /var/lib/hamstation-hub/hamstation.db
+          sudo test -f /etc/hamstation-hub/hamstation-hub.env
+      - name: Registro do serviço, se algo falhar
+        if: failure()
+        run: sudo journalctl -u hamstation-hub --no-pager -n 200 || true

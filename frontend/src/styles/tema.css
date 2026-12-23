@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Tema do HamStation Hub. Escuro por padrão, com tema claro e automático. */
+
+:root {
+  color-scheme: dark;
+
+  --fundo: #0b1118;
+  --fundo-elevado: #111a24;
+  --fundo-cartao: #142030;
+  --borda: #22324a;
+  --texto: #e6edf5;
+  --texto-suave: #8fa3bd;
+  --texto-fraco: #5c7089;
+
+  --destaque: #2fd4c4; /* ciano: identidade e estado "ao vivo" */
+  --ambar: #ffb347; /* atenção e demonstração */
+  --ok: #3ddc84;
+  --alerta: #ffb347;
+  --perigo: #ff5c5c; /* reservado para TX e perigo */
+
+  --raio: 14px;
+  --espaco: 12px;
+  --toque: 48px; /* alvo mínimo de toque (seção 18) */
+
+  --fonte: 'Inter Variable', system-ui, sans-serif;
+  --fonte-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Tema claro: para ambientes iluminados ou monitores do PC. */
+:root[data-tema='claro'] {
+  color-scheme: light;
+
+  --fundo: #eef2f7;
+  --fundo-elevado: #ffffff;
+  --fundo-cartao: #ffffff;
+  --borda: #d3dce8;
+  --texto: #0f1b2a;
+  --texto-suave: #4a5b70;
+  --texto-fraco: #76879c;
+
+  --destaque: #0b8f84;
+  --ambar: #c27400;
+  --ok: #1d8f4e;
+  --alerta: #c27400;
+  --perigo: #cf2f2f;
+}
+
+#app {
+  min-height: 100%;
+}
+
+.mono {
+  font-family: var(--fonte-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Brilho por software (PC ou tela sem controle de luz de fundo) e modo noturno:
+   o noturno escurece e aquece as cores para não ofuscar a visão no escuro.
+   Só aplicado quando preciso, para não pesar a GPU do Pi à toa. */
+:root[data-escurecido] #app {
+  filter: brightness(var(--brilho-software, 1));
+}
+:root[data-noturno] #app {
+  filter: brightness(calc(var(--brilho-software, 1) * 0.55)) sepia(0.35);
+}
+
+/* Modo quiosque (Fase 7a): tela só de toque, sem cursor. */
+html.quiosque,
+html.quiosque * {
+  cursor: none !important;
+}

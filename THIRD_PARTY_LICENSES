@@ -1,0 +1,172 @@
+Componentes de terceiros do HamStation Hub
+==========================================
+
+Cada componente mantém a própria licença. Este arquivo é atualizado a cada
+dependência adicionada. Formato: nome, versão, autor, licença, código-fonte,
+uso no projeto.
+
+Ferramentas de desenvolvimento (não distribuídas com o produto)
+---------------------------------------------------------------
+
+setuptools 84.2.1
+  Autor: Python Packaging Authority
+  Licença: MIT
+  Código-fonte: https://github.com/pypa/setuptools
+  Uso: empacotamento do backend
+
+pytest 9.2.0
+  Autor: Holger Krekel e colaboradores do pytest
+  Licença: MIT
+  Código-fonte: https://github.com/pytest-dev/pytest
+  Uso: testes automatizados
+
+httpx2 2.18.1
+  Autor: Pydantic Services Inc. e colaboradores
+  Licença: BSD-3-Clause
+  Código-fonte: https://github.com/pydantic/httpx2
+  Uso: cliente HTTP das fontes públicas (NOAA etc.) e dos testes da API
+
+pytest-asyncio 1.5.0
+  Autor: colaboradores do pytest-asyncio
+  Licença: Apache-2.0
+  Código-fonte: https://github.com/pytest-dev/pytest-asyncio
+  Uso: testes de código assíncrono
+
+Ruff 0.17.7
+  Autor: Astral Software Inc.
+  Licença: MIT
+  Código-fonte: https://github.com/astral-sh/ruff
+  Uso: lint e formatação do código Python
+
+Componentes de execução
+-----------------------
+
+FastAPI 0.168.1
+  Autor: Sebastián Ramírez e colaboradores
+  Licença: MIT
+  Código-fonte: https://github.com/fastapi/fastapi
+  Uso: API HTTP e WebSocket
+
+Starlette 1.10.0 (dependência do FastAPI)
+  Autor: Encode OSS Ltd. e colaboradores
+  Licença: BSD-3-Clause
+  Código-fonte: https://github.com/Kludex/starlette
+  Uso: base ASGI do FastAPI
+
+Uvicorn 0.58.0
+  Autor: Encode OSS Ltd. e colaboradores
+  Licença: BSD-3-Clause
+  Código-fonte: https://github.com/Kludex/uvicorn
+  Uso: servidor ASGI
+
+websockets 17.4
+  Autor: Aymeric Augustin e colaboradores
+  Licença: BSD-3-Clause
+  Código-fonte: https://github.com/python-websockets/websockets
+  Uso: suporte a WebSocket no Uvicorn
+
+psutil 7.2.2
+  Autor: Giampaolo Rodola e colaboradores
+  Licença: BSD-3-Clause
+  Código-fonte: https://github.com/giampaolo/psutil
+  Uso: CPU, memória e temperatura do computador
+
+Pydantic 2.14.4
+  Autor: Samuel Colvin e colaboradores
+  Licença: MIT
+  Código-fonte: https://github.com/pydantic/pydantic
+  Uso: validação de dados
+
+pydantic-settings 2.16.4
+  Autor: Samuel Colvin e colaboradores
+  Licença: MIT
+  Código-fonte: https://github.com/pydantic/pydantic-settings
+  Uso: leitura do .env e das variáveis de ambiente
+
+structlog 26.1.0
+  Autor: Hynek Schlawack e colaboradores
+  Licença: MIT OR Apache-2.0
+  Código-fonte: https://github.com/hynek/structlog
+  Uso: logs estruturados
+
+SQLAlchemy 2.1.10
+  Autor: Mike Bayer e colaboradores
+  Licença: MIT
+  Código-fonte: https://github.com/sqlalchemy/sqlalchemy
+  Uso: acesso ao banco SQLite
+
+Alembic 1.20.1
+  Autor: Mike Bayer e colaboradores
+  Licença: MIT
+  Código-fonte: https://github.com/sqlalchemy/alembic
+  Uso: migrações do banco
+
+Mako 1.4.3 (dependência do Alembic)
+  Autor: Mike Bayer e colaboradores
+  Licença: MIT
+  Código-fonte: https://github.com/sqlalchemy/mako
+  Uso: modelos de arquivos de migração
+
+tzdata 2026.6 (somente no Windows)
+  Autor: Python Software Foundation, dados da IANA Time Zone Database
+  Licença: Apache-2.0
+  Código-fonte: https://github.com/python/tzdata
+  Uso: fusos horários para o zoneinfo
+
+Interface (frontend)
+--------------------
+
+Svelte 5.61.1
+  Autor: colaboradores do Svelte
+  Licença: MIT
+  Código-fonte: https://github.com/sveltejs/svelte
+  Uso: componentes da interface (compilados para JavaScript)
+
+uPlot 1.6.32
+  Autor: Leon Sorokin
+  Licença: MIT
+  Código-fonte: https://github.com/leeoniya/uPlot
+  Uso: gráficos de séries temporais (histórico da propagação)
+
+d3-geo 3.1.2
+  Autor: Mike Bostock e colaboradores
+  Licença: ISC
+  Código-fonte: https://github.com/d3/d3-geo
+  Uso: projeção do mapa-múndi e rotas de círculo máximo
+
+topojson-client 3.1.0
+  Autor: Mike Bostock
+  Licença: ISC
+  Código-fonte: https://github.com/topojson/topojson-client
+  Uso: leitura do contorno dos continentes
+
+world-atlas 2.0.2 (land-110m e land-50m)
+  Autor: Mike Bostock; dados do Natural Earth (domínio público)
+  Licença: ISC
+  Código-fonte: https://github.com/topojson/world-atlas
+  Uso: contorno dos continentes no mapa
+
+Inter (fonte variável, pacote @fontsource-variable/inter 5.3.2)
+  Autor: Rasmus Andersson
+  Licença: SIL Open Font License 1.1
+  Código-fonte: https://github.com/rsms/inter
+  Uso: fonte do texto da interface
+
+JetBrains Mono (fonte variável, pacote @fontsource-variable/jetbrains-mono 5.3.1)
+  Autor: JetBrains
+  Licença: SIL Open Font License 1.1
+  Código-fonte: https://github.com/JetBrains/JetBrainsMono
+  Uso: fonte de números, relógios e indicativos
+
+Ferramentas de desenvolvimento da interface (não distribuídas)
+--------------------------------------------------------------
+
+Vite 8.4.4 (MIT, https://github.com/vitejs/vite), @sveltejs/vite-plugin-svelte
+7.3.3 (MIT), svelte-check 4.8.1 (MIT), TypeScript 6.0.3 (Apache-2.0,
+https://github.com/microsoft/TypeScript), Vitest 5.1.2 (MIT,
+https://github.com/vitest-dev/vitest), Playwright 1.66.0 (Apache-2.0,
+https://github.com/microsoft/playwright), @tsconfig/svelte 5.0.9 (MIT) e
+@types/node 22.20.8 (MIT).
+
+As dependências indiretas são instaladas pelo pip; a lista completa com
+versões será gerada automaticamente antes da primeira versão publicada.

@@ -1,0 +1,80 @@
+HamStation Hub
+Copyright (C) 2026 Colaboradores do HamStation Hub
+
+Este programa é software livre: você pode redistribuí-lo e/ou modificá-lo
+sob os termos da GNU General Public License, publicada pela Free Software
+Foundation, na versão 3 da licença ou (a seu critério) qualquer versão
+posterior. Veja o arquivo LICENSE.
+
+Este programa é distribuído na esperança de ser útil, mas SEM NENHUMA
+GARANTIA, nem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de
+ADEQUAÇÃO A UM PROPÓSITO ESPECÍFICO.
+
+O HamStation Hub auxilia, mas não substitui, a responsabilidade legal do
+operador licenciado pela estação e por qualquer emissão de radiofrequência.
+
+Créditos
+--------
+O HamStation Hub é construído sobre projetos livres. A lista completa de
+componentes de terceiros, com versão, autor, licença e link do código-fonte,
+está em THIRD_PARTY_LICENSES. Os créditos também aparecem na tela "Sobre".
+
+O conceito de reunir várias funções da estação numa só interface foi
+inspirado no DPX System. O HamStation Hub não contém código, arte, marcas
+nem textos do DPX System.
+
+Fontes de dados
+---------------
+Índices solares e geomagnéticos: NOAA Space Weather Prediction Center (SWPC),
+https://www.swpc.noaa.gov. Dados públicos do governo dos EUA, usados com
+crédito à fonte; o NOAA não endossa este software.
+
+Condição das bandas de HF e VHF: cálculo de Paul L. Herrman, N0NBH,
+https://www.hamqsl.com, usado com o crédito pedido pelo autor.
+
+Balizas do International Beacon Project: Northern California DX Foundation
+(NCDXF) e IARU, https://www.ncdxf.org/beacon. A lista e o horário de cada
+baliza são calculados na estação, sem consulta à internet.
+
+País, continente e zonas dos indicativos: Amateur Radio Country Files
+(cty.dat), de Jim Reisert, AD1C, https://www.country-files.com. O arquivo é
+baixado pela própria estação e não é distribuído com o HamStation Hub.
+
+Tempo local e previsão: Open-Meteo, https://open-meteo.com, dados sob a
+licença CC BY 4.0, gratuitos para uso não comercial. A estação consulta a
+previsão do próprio local (centro do grid locator) a cada 15 minutos.
+
+Avisos meteorológicos: Instituto Nacional de Meteorologia (INMET),
+https://avisos.inmet.gov.br. A reprodução é permitida com citação da fonte.
+A estação consulta os avisos ativos a cada 30 minutos e mostra só os que
+cobrem o seu local. O risco de raios e vento forte é calculado pelo
+HamStation Hub a partir da previsão do Open-Meteo e não é um aviso oficial.
+
+Órbitas dos satélites: CelesTrak (https://celestrak.org), elementos no
+formato OMM do grupo "amateur". A estação baixa os elementos no máximo a
+cada 6 horas, como pede a política de uso do CelesTrak. A propagação usa a
+biblioteca sgp4 (Brandon Rhodes, licença MIT).
+
+Frequências dos satélites: SatNOGS DB (https://db.satnogs.org), da Libre
+Space Foundation e colaboradores, sob a licença CC BY-SA 4.0. A estação
+baixa a lista de transmissores uma vez por dia.
+
+Últimos ouvidos das redes digitais: rede BrandMeister
+(https://brandmeister.network). A estação só lê o fluxo público de últimos
+ouvidos (Socket.IO em api.brandmeister.network) e a lista de nomes dos
+talkgroups (uma vez por dia), sem transmitir nada e sem login. Os dados são
+da rede e dos seus usuários; o filtro (país, talkgroups e indicativos) é
+aplicado na estação.
+
+Estações APRS: rede APRS-IS (https://www.aprs2.net), mantida por
+voluntários. A estação entra só para recepção (senha -1), com filtro de
+raio em volta do grid, e não envia nenhum pacote para a rede. As posições
+são das próprias estações de radioamador. O contorno da terra no mapa local
+vem do Natural Earth (domínio público), pelo pacote world-atlas.
+
+Hotspot MMDVM: o painel lê o log e o arquivo de configuração do MMDVMHost
+(Jonathan Naylor, G4KLX, e colaboradores; https://github.com/g4klx/MMDVMHost,
+GPL-2.0-or-later), que roda como programa separado. Nenhum código do
+MMDVMHost é copiado: só o formato das mensagens de log foi conferido no
+código-fonte dele. O firmware MMDVM_HS (Andy Uribe, CA6JAU) é identificado
+pela linha que o MMDVMHost registra.
